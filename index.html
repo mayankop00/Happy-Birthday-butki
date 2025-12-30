@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift For You</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Light pink background */
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Show Page 1 (Timer) initially */
+        #page1 {
+            display: flex;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #880e4f;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Fredoka One', cursive;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background-color: #ec407a;
+            color: white;
+            box-shadow: 0 4px #c2185b;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 #c2185b;
+        }
+
+        /* --- TIMER STYLES --- */
+        #timer-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        #timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            min-width: 60px;
+        }
+
+        .time-box span {
+            font-family: 'Fredoka One', cursive;
+            color: #ec407a;
+            font-size: 1.8rem;
+            display: block;
+        }
+
+        .time-box p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* Gift Grid */
+        .gift-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .gift-box {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .gift-box img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            box-shadow: none;
+            margin-bottom: 0;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+
+        /* Letter Styling */
+        .letter-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-style: italic;
+            line-height: 1.6;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* "Things I Love" Layout */
+        .love-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-text {
+            position: absolute;
+            font-weight: bold;
+            color: #d81b60;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background-color: #aaa;
+            color: white;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="page1" class="page">
+            <h1 id="timer-title">Open when it's your Birthday</h1>
+            
+            <div id="timer-container">
+                <p style="margin-bottom: 10px; font-size: 1.2rem;">Time left for your Birthday:</p>
+                <div id="timer">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <p>Days</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <p>Hrs</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <p>Mins</p>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <p>Secs</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="nextPage('page2')">See Your Surprise</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>HOW DARE YOU! <span style="color:#333;">Butki</span></h1>
+            
+            <img src="DOT.png" alt="Angry Cat">
+            
+            <button class="btn btn-primary" onclick="nextPage('page3')">TRY AGAIN</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h1>PLS ACCEPT THE GIFT</h1>
+            
+            <img src="LC.png" alt="Cute Cat">
+            
+            <div>
+                <button class="btn btn-primary" onclick="nextPage('page4')">YES</button>
+                <button class="btn" style="background-color: #ef5350; color: white;" onclick="moveButton(this)">NO</button>
+            </div>
+        </div>
+
+        <div id="page4" class="page">
+            <h1>GIFT FOR YOU <span style="color:#333;">Butki</span></h1>
+            <p>Click any gift to open</p>
+            
+            <div class="gift-grid">
+                <div class="gift-box" onclick="nextPage('page5')">
+                    <img src="GFT.png" alt="Gift">
+                </div>
+                <div class="gift-box" onclick="nextPage('page6')">
+                    <img src="GFT.png" alt="Gift">
+                </div>
+                <div class="gift-box" onclick="nextPage('page7')">
+                    <img src="GFT.png" alt="Gift">
+                </div>
+            </div>
+        </div>
+
+        <div id="page5" class="page">
+            <h1>My Letter to You</h1>
+            <div class="letter-content">
+                <p>
+                    Happy Birthday, butki! 😝❤️
+You’re fun, crazy, and one of the best people to have around. Life feels better with you in it. Stay the same bhondu, keep smiling, and may God always keep us together and happy. 🎂✨
+                </p>
+                <p>- Sarthak Yadav</p>
+            </div>
+            <img src="BQ.png" style="width:80px; margin-top:20px;">
+            <button class="btn back-btn" onclick="nextPage('page4')">Back to Gifts</button>
+        </div>
+
+        <div id="page6" class="page">
+            <h1>A Virtual Bouquet</h1>
+            <p>Hey Butki, sending you these flowers to brighten your day!</p>
+            <img src="BQT.png" alt="Bouquet" style="width: 100%; object-fit: cover;">
+            <button class="btn back-btn" onclick="nextPage('page4')">Back to Gifts</button>
+        </div>
+
+        <div id="page7" class="page">
+            <h1>Things I Love About You</h1>
+            
+            <div class="love-container">
+                <img src="LOC.png" alt="Love Cat">
+                
+                <div class="floating-text" style="top: 0; left: 10%;">Your Smile</div>
+                <div class="floating-text" style="top: 20%; right: 0;">Your Bhondu Personality</div>
+                <div class="floating-text" style="bottom: 10%; left: 0;">Your Goofy Side</div>
+                <div class="floating-text" style="bottom: 30%; right: 10%;">Your Lovely Eyes</div>
+            </div>
+            
+            <button class="btn back-btn" onclick="nextPage('page4')">Back to Gifts</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        
+        function nextPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Show the selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.style.display = 'flex';
+            }
+        }
+
+        // "No" button runs away
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'absolute';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+        /* --- TIMER CONFIGURATION --- */
+        
+        // Target Date: January 1, 2026
+        // Month is 0-indexed (0 = Jan, 1 = Feb, etc.)
+        const targetDate = new Date(2026, 0, 1); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = targetDate - now; // Countdown: Target - Now
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            } else {
+                // If timer is finished
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                
+                document.getElementById("timer-title").innerText = "It's Time!";
+            }
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
