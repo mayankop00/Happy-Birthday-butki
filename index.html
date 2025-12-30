@@ -201,7 +201,7 @@
             <h1 id="timer-title">Open when it's your Birthday</h1>
             
             <div id="timer-container">
-                <p style="margin-bottom: 10px; font-size: 1.2rem;">Time left for your Birthday:</p>
+                <p id="timer-msg" style="margin-bottom: 10px; font-size: 1.2rem;">Time left for your Birthday:</p>
                 <div id="timer">
                     <div class="time-box">
                         <span id="days">00</span>
@@ -222,22 +222,20 @@
                 </div>
             </div>
 
-            <button class="btn btn-primary" onclick="nextPage('page2')">See Your Surprise</button>
+            <button id="surpriseBtn" class="btn btn-primary" style="display: none;" onclick="nextPage('page2')">See Your Surprise</button>
+            
+            <p id="wait-msg" style="font-weight: bold; color: #ec407a;">Wait for the countdown! 😉</p>
         </div>
 
         <div id="page2" class="page">
             <h1>HOW DARE YOU! <span style="color:#333;">Butki</span></h1>
-            
             <img src="DOT.png" alt="Angry Cat">
-            
             <button class="btn btn-primary" onclick="nextPage('page3')">TRY AGAIN</button>
         </div>
 
         <div id="page3" class="page">
             <h1>PLS ACCEPT THE GIFT</h1>
-            
             <img src="LC.png" alt="Cute Cat">
-            
             <div>
                 <button class="btn btn-primary" onclick="nextPage('page4')">YES</button>
                 <button class="btn" style="background-color: #ef5350; color: white;" onclick="moveButton(this)">NO</button>
@@ -247,7 +245,6 @@
         <div id="page4" class="page">
             <h1>GIFT FOR YOU <span style="color:#333;">Butki</span></h1>
             <p>Click any gift to open</p>
-            
             <div class="gift-grid">
                 <div class="gift-box" onclick="nextPage('page5')">
                     <img src="GFT.png" alt="Gift">
@@ -276,23 +273,20 @@ You’re fun, crazy, and one of the best people to have around. Life feels bette
 
         <div id="page6" class="page">
             <h1>A Virtual Bouquet</h1>
-            <p>Hey Butki, sending you these flowers to brighten your day!</p>
+            <p>Hey BBG, sending you these flowers to brighten your day!</p>
             <img src="BQT.png" alt="Bouquet" style="width: 100%; object-fit: cover;">
             <button class="btn back-btn" onclick="nextPage('page4')">Back to Gifts</button>
         </div>
 
         <div id="page7" class="page">
             <h1>Things I Love About You</h1>
-            
             <div class="love-container">
                 <img src="LOC.png" alt="Love Cat">
-                
                 <div class="floating-text" style="top: 0; left: 10%;">Your Smile</div>
                 <div class="floating-text" style="top: 20%; right: 0;">Your Bhondu Personality</div>
                 <div class="floating-text" style="bottom: 10%; left: 0;">Your Goofy Side</div>
                 <div class="floating-text" style="bottom: 30%; right: 10%;">Your Lovely Eyes</div>
             </div>
-            
             <button class="btn back-btn" onclick="nextPage('page4')">Back to Gifts</button>
         </div>
 
@@ -302,13 +296,10 @@ You’re fun, crazy, and one of the best people to have around. Life feels bette
         /* --- JAVASCRIPT LOGIC --- */
         
         function nextPage(pageId) {
-            // Hide all pages
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => {
                 page.style.display = 'none';
             });
-
-            // Show the selected page
             const selectedPage = document.getElementById(pageId);
             if (selectedPage) {
                 selectedPage.style.display = 'flex';
@@ -326,15 +317,18 @@ You’re fun, crazy, and one of the best people to have around. Life feels bette
 
         /* --- TIMER CONFIGURATION --- */
         
-        // Target Date: January 1, 2026
-        // Month is 0-indexed (0 = Jan, 1 = Feb, etc.)
+        // Target Date: January 1, 2026 (Month is 0-indexed: 0 = Jan)
         const targetDate = new Date(2026, 0, 1); 
 
         function updateTimer() {
             const now = new Date();
-            const diff = targetDate - now; // Countdown: Target - Now
+            const diff = targetDate - now;
+
+            const surpriseBtn = document.getElementById("surpriseBtn");
+            const waitMsg = document.getElementById("wait-msg");
 
             if (diff > 0) {
+                // TIMER RUNNING: HIDE BUTTON
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
                 const minutes = Math.floor((diff / 1000 / 60) % 60);
@@ -344,14 +338,21 @@ You’re fun, crazy, and one of the best people to have around. Life feels bette
                 document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
                 document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
                 document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+                
+                surpriseBtn.style.display = "none";
+                waitMsg.style.display = "block";
             } else {
-                // If timer is finished
+                // TIMER FINISHED: SHOW BUTTON
                 document.getElementById("days").innerText = "00";
                 document.getElementById("hours").innerText = "00";
                 document.getElementById("minutes").innerText = "00";
                 document.getElementById("seconds").innerText = "00";
                 
                 document.getElementById("timer-title").innerText = "It's Time!";
+                document.getElementById("timer-msg").innerText = "Happy Birthday!";
+                
+                surpriseBtn.style.display = "block";
+                waitMsg.style.display = "none";
             }
         }
 
